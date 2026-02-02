@@ -1,0 +1,7 @@
+2026-02-02 08:57:07 [INFO] 开始执行步骤2：阅读代码分析项目
+2026-02-02 08:57:12 [INFO] 项目语言类型: Python
+2026-02-02 08:57:12 [INFO] 项目使用FastMCP框架，支持stdio协议
+2026-02-02 08:57:12 [INFO] 项目提供4个工具: execute_oracle, list_tables, describe_table, oracle_query_assistant
+2026-02-02 08:59:48 [INFO] 项目构建成功
+2026-02-02 09:02:32 [INFO] 本地测试成功，获取到3个工具: execute_oracle, describe_table, list_tables
+2026-02-02 09:02:32 [INFO] 本地测试使用环境变量: IFLOW_MCP_TEST_MODE=true

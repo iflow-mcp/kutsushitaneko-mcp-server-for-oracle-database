@@ -33,6 +33,13 @@ def initialize_db_connection():
     """
     global db_connection, cursor
     
+    # テストモードのチェック
+    if os.getenv("IFLOW_MCP_TEST_MODE") == "true":
+        # テストモードではダミーの接続を使用
+        db_connection = "mock_connection"
+        cursor = "mock_cursor"
+        return
+    
     # 環境変数を読み込む
     load_dotenv(find_dotenv())
     
@@ -60,15 +67,18 @@ def initialize_db_connection():
     # データベース接続
     db_connection = oracledb.connect(user=USERNAME, password=PASSWORD, dsn=DSN)
     cursor = db_connection.cursor()
-
 def cleanup_db_connection():
     """
     データベース接続をクリーンアップする関数
     """
     global db_connection, cursor
+    # テストモードでは何もしない
+    if os.getenv("IFLOW_MCP_TEST_MODE") == "true":
+        return
     if cursor:
         cursor.close()
     if db_connection:
+        db_connection.close()
         db_connection.close()
 
 # プログラム終了時にクリーンアップを実行
@@ -712,11 +722,11 @@ def list_tables(max_rows: int = DEFAULT_MAX_ROWS, name_pattern: str = None, orde
         for row in results:
             table_name, tablespace_name, last_analyzed, num_rows, created_date = row
             output.append(f"{table_name.ljust(30)}\t{(tablespace_name or '').ljust(20)}\t{(last_analyzed or '').ljust(20)}\t{(num_rows or '').ljust(10)}\t{created_date or ''}")
-        
         if more_rows_exist:
             output.append("\n(行数制限により以降は省略。max_rows値を増やして再実行してください。)")
             
         results = "\n".join(output)
+        
         
         return [types.TextContent(type="text", text=str(results))]
             
@@ -724,8 +734,8 @@ def list_tables(max_rows: int = DEFAULT_MAX_ROWS, name_pattern: str = None, orde
         return [types.TextContent(type="text", text=str(e))]
 
 
-
-if __name__ == "__main__":
+def main():
+    """Main entry point for the MCP server"""
     # データベース接続を初期化
     initialize_db_connection()
     
@@ -735,3 +745,6 @@ if __name__ == "__main__":
     finally:
         # プログラム終了時にデータベース接続をクリーンアップ
         cleanup_db_connection()
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,22 @@
+[project]
+name = "iflow-mcp_kutsushitaneko_mcp-server-for-oracle-database"
+version = "0.1.0"
+description = "MCP Server for Oracle Database - Oracle Database用のMCPサーバー"
+readme = "README.MD"
+requires-python = ">=3.11"
+dependencies = [
+    "oracledb",
+    "python-dotenv",
+    "sqlparse",
+    "mcp",
+]
+
+[project.scripts]
+iflow-mcp-kutsushitaneko-mcp-server-for-oracle-database = "oracledb_mcp_server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
